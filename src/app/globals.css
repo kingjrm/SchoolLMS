@@ -9,7 +9,7 @@
   --color-brand-light: #fb923c;
   --color-brand-soft: #fff7ed;
   --color-peach: #fed7aa;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root {

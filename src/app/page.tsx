@@ -160,22 +160,22 @@ export default async function HomePage() {
                 </Link>
               </div>
 
-              <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
                 {[
                   { icon: CheckCircle2, title: "Learn Anywhere", sub: "Desktop & mobile ready" },
-                  { icon: Clock, title: "Real-Time Tracking", sub: "Grades & study analytics" },
-                  { icon: ShieldCheck, title: "Role-Based Access", sub: "Admin, Teacher & Student" },
+                  { icon: Clock, title: "Real-Time Tracking", sub: "Grades & analytics" },
+                  { icon: ShieldCheck, title: "Role-Based Access", sub: "3 tailored portals" },
                 ].map((badge) => (
                   <div
                     key={badge.title}
-                    className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-2xs"
+                    className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 px-3.5 py-3 shadow-2xs"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#f97316]">
                       <badge.icon className="h-5 w-5" />
                     </div>
-                    <div>
-                      <p className="text-sm font-bold text-[#01172a]">{badge.title}</p>
-                      <p className="text-xs text-slate-500">{badge.sub}</p>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-[#01172a]">{badge.title}</p>
+                      <p className="truncate text-xs text-slate-500">{badge.sub}</p>
                     </div>
                   </div>
                 ))}
@@ -183,40 +183,55 @@ export default async function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md">
-                <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[#f97316]/25 via-amber-200/20 to-[#01172a]/10 blur-2xl" />
-                <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-[#01172a] p-6 shadow-2xl">
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#fed7aa]">
-                      Live Campus Snapshot
-                    </span>
-                    <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                      Online
-                    </span>
-                  </div>
+              <div className="relative mx-auto flex max-w-lg items-end justify-center pt-6 lg:pt-2">
+                {/* Soft decorative gradient halo & ring */}
+                <div className="pointer-events-none absolute inset-x-4 bottom-2 top-8 rounded-full bg-gradient-to-tr from-[#f97316]/20 via-amber-200/30 to-orange-100/60 blur-2xl" />
+                <div className="pointer-events-none absolute bottom-0 h-[82%] w-[82%] rounded-full border border-orange-200/70 bg-gradient-to-b from-orange-50/80 via-white/70 to-orange-100/50 shadow-inner" />
 
-                  <div className="flex justify-center py-4">
-                    <img
-                      src="/images/redspartan.png"
-                      alt="School LMS Mascot"
-                      className="h-52 w-auto object-contain drop-shadow-[0_18px_30px_rgba(249,115,22,0.3)]"
-                    />
-                  </div>
+                {/* Main student cutout */}
+                <img
+                  src="/images/StudentsBSU.png"
+                  alt="Students collaborating on SchoolSKILLS LMS"
+                  className="relative z-10 h-auto w-full max-w-[460px] object-contain drop-shadow-[0_20px_32px_rgba(1,23,42,0.14)]"
+                />
 
-                  <div className="mt-2 grid grid-cols-3 gap-2.5">
-                    <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
-                      <p className="text-xl font-extrabold text-[#f97316]">{stats.courses}</p>
-                      <p className="text-[11px] font-medium text-slate-300">Active Courses</p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
-                      <p className="text-xl font-extrabold text-white">{stats.teachers}</p>
-                      <p className="text-[11px] font-medium text-slate-300">Instructors</p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
-                      <p className="text-xl font-extrabold text-white">{stats.students}</p>
-                      <p className="text-[11px] font-medium text-slate-300">Learners</p>
-                    </div>
+                {/* Top-left floating campus badge */}
+                <div className="absolute left-0 top-4 z-20 flex items-center gap-2.5 rounded-2xl border border-white/90 bg-white/95 px-3.5 py-2.5 shadow-lg shadow-slate-900/8 backdrop-blur-md sm:left-2">
+                  <img
+                    src="/images/redspartan.png"
+                    alt="BatStateU Emblem"
+                    className="h-8 w-8 object-contain"
+                  />
+                  <div className="leading-tight">
+                    <p className="text-xs font-extrabold text-[#01172a]">BatStateU Campus</p>
+                    <p className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      Platform Online
+                    </p>
+                  </div>
+                </div>
+
+                {/* Bottom-left floating courses stat */}
+                <div className="absolute -bottom-3 left-2 z-20 flex items-center gap-3 rounded-2xl border border-white/90 bg-white/95 px-4 py-3 shadow-xl shadow-slate-900/10 backdrop-blur-md sm:left-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#f97316]">
+                    <BookOpen className="h-5 w-5" />
+                  </div>
+                  <div className="leading-tight">
+                    <p className="text-lg font-extrabold text-[#01172a]">{stats.courses}</p>
+                    <p className="text-[11px] font-semibold text-slate-500">Active Courses</p>
+                  </div>
+                </div>
+
+                {/* Bottom-right floating learners & faculty stat */}
+                <div className="absolute bottom-6 right-0 z-20 flex items-center gap-3 rounded-2xl border border-white/90 bg-white/95 px-4 py-3 shadow-xl shadow-slate-900/10 backdrop-blur-md sm:right-2">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#01172a] text-[#f97316]">
+                    <Users className="h-5 w-5" />
+                  </div>
+                  <div className="leading-tight">
+                    <p className="text-lg font-extrabold text-[#01172a]">{stats.students}</p>
+                    <p className="text-[11px] font-semibold text-slate-500">
+                      Learners • {stats.teachers} Faculty
+                    </p>
                   </div>
                 </div>
               </div>
